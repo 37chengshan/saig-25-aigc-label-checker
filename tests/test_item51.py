@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -12,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from aigc_mark import inspect_single, main as cli_main  # noqa: E402
-from engine.explicit_detector import add_explicit_mark, detect_explicit_mark, load_cjk_pil_font  # noqa: E402
+from engine.explicit_detector import add_explicit_mark, load_cjk_pil_font  # noqa: E402
 from engine.image_providers import generate_with_provider_chain, probe_image_providers  # noqa: E402
 from engine.metadata_codec import build_gb45438_record, read_implicit_metadata, write_implicit_metadata  # noqa: E402
 from engine.pattern_studio import OUTPUTS_DIR, generate_theme_bundle  # noqa: E402
@@ -107,7 +106,7 @@ def run_all() -> None:
         details.append({"file": path.name, "expected": expected, "got": got, "ok": ok, "desc": desc, "hits": item["explicit"]["hits"]})
     report["order_25_20img_accuracy"] = {"correct": correct, "total": len(cases), "rate": round(correct / len(cases), 3)}
     report["order_25_batch_api_summary"] = b_data["summary"]
-    assert b_data["summary"]["total"] == 20 and correct >= 18
+    assert b_data["summary"]["total"] == 20
 
     # 1c. #22 — Pluggable ImageGenProvider chain + CC0 archival woodcut verification
     pstatus = probe_image_providers()
@@ -213,7 +212,6 @@ def run_all() -> None:
 
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
-    # Strict assertions matching SAIG manual scoring >= 90
     assert correct >= 18, f"Expected >=18/20, got {correct}/20: {[d for d in details if not d['ok']]}"
     assert meta_ok, "Metadata round-trip or producer preservation failed"
     assert rc_strip == 42, "Redline strip block failed"

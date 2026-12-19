@@ -9,7 +9,6 @@ __pycache__/
 outputs/marked_uploads/
 outputs/topic_history.json
 
-# --- SAIG delivery git hygiene baseline ---
 node_modules/
 *.py[cod]
 .pytest_cache/
@@ -29,5 +28,9 @@ build/
 # Runtime-generated SQLite state (rebuilt from seed data on startup)
 data/aigc_registry.db
 
-# --- SAIG delivery git hygiene baseline ---
-*.sqlite*
+.coverage
+htmlcov/
+*.db
+*.bak
+*.tmp
+tests/_tmp_meta/

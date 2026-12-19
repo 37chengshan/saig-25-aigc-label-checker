@@ -1,26 +1,33 @@
 <p align="center"><img src="docs/icon.svg" width="64" alt=""></p>
 <h1 align="center">AIGC 作品标识和版权自查工具</h1>
 
-发布前，把画面上的 AI 角标、文件里的标识和素材来源一起查清楚。
+[在线体验](https://pattern.citygenius.top/?tab=audit) · [数命平台总站](https://hub.citygenius.top/) · [一页说明](docs/一页说明.md)
 
-[▶ 在线体验](https://pattern.citygenius.top/?tab=audit) · [🏠 数命平台总站](https://hub.citygenius.top/) · ▶ 演示视频：待补
+作品发布前，创作者可以分别检查图片上的 AI 角标和文件中的生成信息，登记每件作品的素材来源。
 
-## 对照赛题
+## 江岸区墨以文化的使用需求
 
-| 要求 | 实现方式 | 状态 |
-| --- | --- | :---: |
-| 检查图片是否加了显式 AI 标识 | 支持单张和批量检查，用本地文字识别寻找画面中的 AI 角标。 | ✅ |
-| 写入和读取文件元数据里的隐式标识 | 读写 PNG 文本块、JPEG 与 WebP 的 XMP 信息，可重新上传副本核对。 | ✅ |
-| 登记每件作品的素材来源 | 按作品登记素材与创作来源，支持 CSV、JSON 和 Markdown 导出。 | ✅ |
+1. 画面标识。单张或批量导入图片，用本地文字识别查找角标。本地 20 张样图中，10 张带标识、10 张不带标识，分类结果均与样图记录一致。
 
-### 验收标准
+2. 文件标识。可在 PNG、JPEG、WebP 副本中写入标识并重新读取。再次传播时保留原生成主体，记录新的传播方，不提供去标功能。
 
-| 标准 | 分值 | 实测证据 |
-| --- | ---: | --- |
-| 导师现场给 20 张图片，判断正确 ≥18 张 | 40 | `python tests/test_item51.py` 构造 10 张有标识和 10 张无标识图片，断言至少答对 18 张；不是导师现场盲测。 |
-| 元数据写入后可读回 | 25 | [标识读回](docs/images/step3-marked-readback.png)，测试还会核对原生成主体是否保留。 |
-| 登记表可导出 | 20 | [来源登记](docs/images/step4-registry-admin.png)；启动后请求 `GET /api/registry/export?format=csv`，检查导出的作品记录。 |
-| 说明完整 | 15 | [一页说明](docs/一页说明.md) 和 [命令行用法](docs/CLI-全队调用说明.md)。 |
+3. 来源登记。按作品登记素材、来源和授权情况，可导出 CSV、JSON 或 Markdown。标识记录不代替版权授权。
+
+## 交付内容
+
+[20 张样图](tests/fixtures_20/) · [来源登记表](outputs/素材来源与版权登记表.csv) · [命令行用法](docs/CLI-全队调用说明.md)
+
+## 使用示例
+
+![检查工作台](docs/images/step1-blank.png)
+
+![未标识图片](docs/images/step2-unmarked-alert.png)
+
+![元数据读回](docs/images/step3-marked-readback.png)
+
+![来源登记](docs/images/step4-registry-admin.png)
+
+![手机端](docs/images/step6-mobile.png)
 
 ## 架构
 
@@ -43,68 +50,14 @@ bash start.sh
 
 打开 [本地页面](http://127.0.0.1:3051/?tab=audit)。选一张自有测试图，检查角标和元数据，补标后重新上传副本，再登记来源。识别结果不能证明作品权属。
 
-## 目录结构
+## 目录与测试
 
-```text
-.
-├── Dockerfile
-├── LICENSE
-├── README.md
-├── aigc_mark.py
-├── bin/
-│   └── aigc-mark
-├── docker-compose.yml
-├── docs/
-│   ├── CLI-全队调用说明.md
-│   ├── architecture.html
-│   ├── architecture.png
-│   ├── icon.svg
-│   ├── images/
-│   └── 一页说明.md
-├── engine/
-│   ├── __init__.py
-│   ├── explicit_detector.py
-│   ├── image_providers.py
-│   ├── llm_auditor.py
-│   ├── llm_patterns.py
-│   ├── metadata_codec.py
-│   ├── pattern_studio.py
-│   ├── prepress.py
-│   └── registry_db.py
-├── outputs/
-│   ├── mockups/
-│   ├── patterns/
-│   ├── pdf_previews/
-│   ├── presets_manifest.json
-│   ├── print_pdfs/
-│   ├── 素材来源与版权登记表.csv
-│   └── 素材来源与版权登记表.md
-├── requirements.txt
-├── server.py
-├── start.bat
-├── start.sh
-├── tests/
-│   ├── _tmp_meta/
-│   ├── fixtures_20/
-│   └── test_item51.py
-└── web/
-    ├── app.js
-    ├── assets/
-    ├── index.html
-    ├── styles.css
-    └── vendor/
+`server.py` 提供接口，`engine/` 包含业务逻辑，`web/` 是网页，`tests/` 存放测试。
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt pytest ruff
+ruff check .
+python -m pytest -q
 ```
-
-## 合规与红线
-
-- **工具不得用于去除他人标识**：仅提供检查、补标与登记。`aigc_mark.py` 拒绝去标指令，测试要求退出码为 42；补标须保留原生成主体。
-
-## 截图
-
-![缺失标识提醒](docs/images/step2-unmarked-alert.png)
-
-![写入后读回](docs/images/step3-marked-readback.png)
-
-![登记与导出](docs/images/step4-registry-admin.png)
-
-![移动端检查](docs/images/step6-mobile.png)
