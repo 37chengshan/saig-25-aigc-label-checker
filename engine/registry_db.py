@@ -56,7 +56,7 @@ def register_work(
     sha256: str,
     order_id: str = "#25",
     generation_mode: str = "ai_generated",
-    model_or_tool: str = "SAIG-AIGC-Tool",
+    model_or_tool: str = "墨以文创标识工具",
     source_materials: str = "自有原创 / 公有领域历史建筑资料",
     license_name: str = "自有授权 / 公有领域 (CC0/自有)",
     explicit_marked: bool = True,
@@ -141,9 +141,9 @@ def export_registry(fmt: str = "csv", order_id: str | None = None, db_path: Path
         return json.dumps({"count": len(rows), "items": rows}, ensure_ascii=False, indent=2)
     if fmt == "md":
         lines = [
-            "# 作品素材来源与 AIGC 合规登记表",
+            "# 作品素材来源与 AI 标识登记表",
             "",
-            "| 编号 | 订单 | 作品名称 | 创作方式 | 工具/模型 | 素材来源 | 许可协议 | 显式标识 | 隐式标识 | 合规状态 |",
+            "| 编号 | 作品名称 | 创作方式 | 工具 | 素材来源 | 许可协议 | 画面角标 | 文件内嵌信息 | 标识状态 |",
             "|---|---|---|---|---|---|---|---|---|---|",
         ]
         for r in rows:

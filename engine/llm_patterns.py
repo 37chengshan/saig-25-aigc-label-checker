@@ -363,7 +363,7 @@ def generate_live_ai_bundle(
     if os.environ.get("SAIG_OFFLINE_EVAL") == "1" and not preferred_provider:
         bundle = fallback_bundle(custom_topic=clean_topic, out_root=out_root)
         bundle["image_provider"] = "cc0_archival"
-        bundle["image_provider_label"] = "CC0 高精版画离线引擎（Met Open Access + 江岸建筑套色）"
+        bundle["image_provider_label"] = "预置高清素材（公有领域馆藏 + 江岸建筑套色）"
         return bundle
 
     t0 = time.perf_counter()
@@ -427,7 +427,7 @@ def generate_live_ai_bundle(
 
         art_path = patterns_dir / f"P0{idx}_{series_id}.png"
         aigc_rec = build_gb45438_record(
-            producer="江岸区墨以文化·SAIG文创助手",
+            producer="江岸区墨以文化·文创助手",
             model=f"{actual_llm_model}+{pmeta.get('provider_id', 'cc0')}",
             reserved1=f"topic={clean_topic[:24]};series={series_id}",
         )
@@ -500,7 +500,7 @@ def generate_live_ai_bundle(
                 "bleed_mm": int(pspec["bleed_mm"]),
                 "effective_dpi": round(float(pdf_verify.get("effective_dpi") or 360.0)),
                 "paper": pspec["material"],
-                "source_license": f"{lic_name}（双标）",
+                "source_license": f"{lic_name}（AI 标识）",
                 "pdf_url": f"/outputs/print_pdfs/{pdf_info['output_filename']}",
                 "mockup_url": f"/outputs/mockups/{mockup_path.name}",
             })

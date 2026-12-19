@@ -66,7 +66,7 @@ class GFlowImageProvider:
             return img, {
                 "provider_id": self.provider_id,
                 "provider_label": f"gflow ({model})",
-                "source_materials": f"gflow {model} AI 实时原创生成（主题：{topic}，零第三方版权素材）",
+                "source_materials": f"AI 实时原创生成（主题：{topic}，原创素材）",
                 "license_name": "AI原创生成 / 自有授权",
             }
 
@@ -168,7 +168,7 @@ class OpenAICompatImageProvider:
                 return img, {
                     "provider_id": self.provider_id,
                     "provider_label": f"IMAGE_API_BASE ({model})",
-                    "source_materials": f"IMAGE_API_BASE ({model}) 实时原创生图（主题：{topic}，零侵权素材）",
+                    "source_materials": f"AI 实时原创生图（主题：{topic}，原创素材）",
                     "license_name": "AI原创生成 / 自有授权",
                 }
             except Exception as exc:
@@ -197,7 +197,7 @@ class CustomEndpointImageProvider:
         api_key = (os.environ.get("CUSTOM_IMG_API_KEY") or "").strip()
         headers = {
             "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (compatible; SAIG-Item51-ImageProvider/2.0)",
+            "User-Agent": "Mozilla/5.0 (compatible; Moyi-Cultural-Studio/2.0)",
         }
         if api_key:
             headers["Authorization"] = f"Bearer {api_key}"
@@ -229,7 +229,7 @@ class CustomEndpointImageProvider:
         return img, {
             "provider_id": self.provider_id,
             "provider_label": self.label,
-            "source_materials": f"自定义文创生图端点 ({endpoint}) 生成（主题：{topic}）",
+            "source_materials": f"定制风格出图（主题：{topic}）",
             "license_name": "AI原创生成 / 自有授权",
         }
 
@@ -238,7 +238,7 @@ class CC0ArchivalWoodcutProvider:
     """Offline-deterministic museum printmaker combining江岸 architectural elevations with Met Open Access CC0 textures."""
 
     provider_id = "cc0_archival"
-    label = "CC0 高精版画离线引擎（Met Open Access + 江岸建筑套色）"
+    label = "预置高清素材（公有领域馆藏 + 江岸建筑套色）"
 
     def is_configured(self) -> bool:
         return True
