@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.svg" width="64" alt=""></p>
 <h1 align="center">AIGC 作品标识和版权自查工具</h1>
 
-[在线体验](https://pattern.citygenius.top/?tab=audit) · [数命平台总站](https://hub.citygenius.top/) · [一页说明](docs/一页说明.md)
+[在线体验](https://pattern.citygenius.top/?tab=audit) · [数命平台总站](https://hub.citygenius.top/) · [演示视频](https://c.wss.ink/f/pfe3s7mkmi1) · [架构图](docs/architecture.png) · [一页说明](docs/一页说明.md)
 
 作品发布前，创作者可以分别检查图片上的 AI 角标和文件中的生成信息，登记每件作品的素材来源。
 
@@ -12,6 +12,10 @@
 2. 文件标识。可在 PNG、JPEG、WebP 副本中写入标识并重新读取。再次传播时保留原生成主体，记录新的传播方，不提供去标功能。
 
 3. 来源登记。按作品登记素材、来源和授权情况，可导出 CSV、JSON 或 Markdown。标识记录不代替版权授权。
+
+## 多人同时访问
+
+每次补标都会生成独立文件，但所有人共用一份素材登记表，导出时也会包含他人的记录。请用不同的文件名区分作品，批量识别较慢时可分批上传。
 
 ## 交付内容
 
